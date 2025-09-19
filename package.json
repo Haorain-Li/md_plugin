@@ -1,0 +1,76 @@
+
+{
+    "name": "markdown-notebook",
+    "publisher": "2666",
+    "displayName": "Md_Notebook",
+    "description": "侧边栏Markdown记事本插件，支持保存和导出功能",
+    "icon": "media/notebook.png",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onView:markdownNotebookView"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "markdown-notebook",
+                    "title": "Markdown Notebook",
+                    "icon": "media/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "markdown-notebook": [
+                {
+                    "id": "markdownNotebookView",
+                    "name": "记事本"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "markdownNotebook.open",
+                "title": "打开记事本"
+            },
+            {
+                "command": "markdownNotebook.save",
+                "title": "保存记事本"
+            },
+            {
+                "command": "markdownNotebook.exportHTML",
+                "title": "导出为HTML"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "lint": "eslint . --ext .ts,.tsx"
+    },
+    "devDependencies": {
+        "@types/node": "^20.11.5",
+        "@types/vscode": "^1.85.0",
+        "@typescript-eslint/eslint-plugin": "^6.19.1",
+        "@typescript-eslint/parser": "^6.19.1",
+        "eslint": "^8.56.0",
+        "typescript": "^5.3.3"
+    },
+    "dependencies": {
+        "@types/marked": "^4.0.8",
+        "marked": "^4.0.8"
+    },
+    
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Haorain-Li/md_plugin.git"
+  }
+
+}
